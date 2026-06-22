@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل التوجيه الجامعي - بكالوريا علوم إعلامية</title>
+    <style>
+        :root {
+            --primary: #4a90d9;
+            --primary-light: #6ba3e0;
+            --accent: #f0a04b;
+            --bg: #121820;
+            --card-bg: #1a232e;
+            --text: #e0e6ed;
+            --text-light: #a0aab4;
+            --border: #2a3540;
+            --hover: #242f3d;
+            --shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.5);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Tajawal', 'Cairo', 'Noto Sans Arabic', Tahoma, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0e1822, #111d2b, #152436);
+            color: #fff;
+            padding: 28px 20px 22px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            /* position: sticky; removed - now scrolls with page */
+            /* top: 0; */
+            /* z-index: 100; */
+        }
+
+        .header h1 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            margin-bottom: 4px;
+        }
+
+        .header .subtitle {
+            font-size: 0.9rem;
+            opacity: 0.85;
+            font-weight: 400;
+        }
+
+        .header .badge {
+            display: inline-block;
+            background: var(--accent);
+            color: #000;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-top: 6px;
+            font-weight: 600;
+        }
+
+        .btn-fg {
+            display: inline-block;
+            background: #27ae60;
+            color: #fff;
+            border: none;
+            padding: 12px 26px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 14px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            box-shadow: 0 4px 14px rgba(39, 174, 96, 0.35);
+            letter-spacing: 0.5px;
+        }
+
+        .btn-fg:hover {
+            background: #219a52;
+            box-shadow: 0 6px 20px rgba(39, 174, 96, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .btn-fg:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(39, 174, 96, 0.3);
+        }
+
+        .btn-fg-icon {
+            margin-left: 6px;
+            font-size: 1.2rem;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 24px 16px 40px;
+        }
+
+        .filters-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 20px 24px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: flex-end;
+            border: 1px solid var(--border);
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filter-group label {
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--primary);
+        }
+
+        .filter-group select {
+            padding: 11px 14px;
+            border-radius: var(--radius-sm);
+            border: 2px solid var(--border);
+            font-size: 0.95rem;
+            background: #1e2a36;
+            color: var(--text);
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: inherit;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M6 8L1 3h10z' fill='%23a0aab4'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: left 12px center;
+            padding-left: 32px;
+        }
+
+        .filter-group select:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(74, 144, 217, 0.2);
+        }
+
+        .filter-group select:hover {
+            border-color: #4a627a;
+        }
+
+        .btn-reset {
+            background: #1e2a36;
+            border: 2px solid #2e3b48;
+            padding: 11px 20px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #b0bec5;
+            transition: var(--transition);
+            white-space: nowrap;
+            font-family: inherit;
+        }
+
+        .btn-reset:hover {
+            background: #253140;
+            border-color: #4a627a;
+            color: #fff;
+        }
+
+        .info-bar {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 14px 20px;
+            margin-bottom: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--border);
+            font-size: 0.9rem;
+            color: var(--text-light);
+            gap: 10px;
+        }
+
+        .info-bar .count {
+            font-weight: 700;
+            color: #fff;
+            background: #1d3b54;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 0.85rem;
+        }
+
+        .info-bar .year-legend {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            font-size: 0.8rem;
+        }
+
+        .info-bar .year-legend span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .info-bar .year-legend .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .dot-2025 {
+            background: #e74c3c;
+        }
+
+        .dot-2024 {
+            background: var(--primary-light);
+        }
+
+        .dot-2023 {
+            background: #7f8c8d;
+        }
+
+        .table-wrapper {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            margin-bottom: 30px;
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 900px;
+            font-size: 0.9rem;
+        }
+
+        thead th {
+            background: #111d2b;
+            color: #fff;
+            padding: 13px 10px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            white-space: nowrap;
+            text-align: center;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.2s;
+        }
+
+        thead th:hover {
+            background: #1a2c3f;
+        }
+
+        thead th .sort-icon {
+            font-size: 0.8rem;
+            margin-right: 4px;
+            display: inline-block;
+            opacity: 0.7;
+        }
+
+        thead th.sorted .sort-icon {
+            opacity: 1;
+            font-weight: bold;
+        }
+
+        thead th:first-child {
+            border-radius: 0 8px 0 0;
+        }
+
+        thead th:last-child {
+            border-radius: 8px 0 0 0;
+        }
+
+        tbody td {
+            padding: 11px 10px;
+            text-align: center;
+            border-bottom: 1px solid #1e2b38;
+            vertical-align: middle;
+        }
+
+        tbody tr {
+            transition: var(--transition);
+        }
+
+        tbody tr:hover {
+            background: var(--hover);
+        }
+
+        tbody tr:nth-child(even) {
+            background: #19232e;
+        }
+
+        tbody tr:nth-child(even):hover {
+            background: var(--hover);
+        }
+
+        .cell-institution {
+            text-align: right;
+            font-weight: 600;
+            color: #6ba3e0;
+            min-width: 180px;
+        }
+
+        .cell-code {
+            font-family: 'SF Mono', 'Consolas', 'Monaco', monospace;
+            font-size: 0.8rem;
+            color: var(--accent);
+            font-weight: 600;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        .cell-univ {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            min-width: 100px;
+        }
+
+        .cell-specialty {
+            font-size: 0.8rem;
+            text-align: right;
+            min-width: 200px;
+            line-height: 1.6;
+            white-space: normal;
+        }
+
+        .score {
+            font-weight: 700;
+            font-size: 0.85rem;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        .score-2025 {
+            color: #e74c3c;
+        }
+
+        .score-2024 {
+            color: #6ba3e0;
+        }
+
+        .score-2023 {
+            color: #95a5a6;
+        }
+
+        .score-na {
+            color: #555;
+            font-weight: 400;
+        }
+
+        .cell-formula {
+            font-size: 0.75rem;
+            color: #2ecc71;
+            font-weight: 600;
+            direction: ltr;
+            display: inline-block;
+            background: #1a332a;
+            padding: 2px 8px;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+
+        .cell-formula-empty {
+            font-size: 0.75rem;
+            color: #5a6670;
+            font-weight: 400;
+            direction: ltr;
+            display: inline-block;
+            background: #1e262f;
+            padding: 2px 8px;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+
+        .highlight-row {
+            animation: highlightAnim 0.6s ease-out;
+        }
+
+        @keyframes highlightAnim {
+            from {
+                background: #3e4a2b;
+            }
+
+            to {
+                background: transparent;
+            }
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 50px 20px;
+            color: #777;
+        }
+
+        .no-results .icon {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 16px;
+            font-size: 0.78rem;
+            color: #666;
+            margin-top: 8px;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 30px 0 15px 0;
+            padding-right: 10px;
+            border-right: 4px solid var(--accent);
+        }
+
+        .section-subtitle {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            padding-right: 10px;
+        }
+
+        .badge-info {
+            display: inline-block;
+            background: var(--accent);
+            color: #000;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-right: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.3rem;
+            }
+
+            .filters-card {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .filter-group {
+                min-width: 100%;
+            }
+
+            table {
+                font-size: 0.75rem;
+                min-width: 700px;
+            }
+
+            thead th,
+            tbody td {
+                padding: 8px 6px;
+            }
+
+            .section-title {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>📘 دليل التوجيه الجامعي</h1>
+        <p class="subtitle">خاص بشعبة <strong>بكالوريا علوم إعلامية</strong></p>
+        <span class="badge">سكورات 2023 – 2024 – 2025</span>
+        <br>
+        <button class="btn-fg" id="btnFG" title="حاسبة المعدل FG">
+            🧮 <span class="btn-fg-icon">احتساب FG</span>
+        </button>
+    </div>
+
+    <div class="container">
+
+        <div class="filters-card">
+            <div class="filter-group">
+                <label for="selectEjaza">🎓 نوع الإجازة</label>
+                <select id="selectEjaza">
+                    <option value="all">📋 الكل – جميع الإجازات</option>
+                    <option value="علوم الإعلامية">🖥️ الإجازة في علوم الإعلامية</option>
+                    <option value="هندسة نظم الإعلامية">🔧 إجازة في هندسة نظم الإعلامية</option>
+                    <option value="تكنولوجيات الإعلامية">📡 الإجازة في تكنولوجيات الإعلامية</option>
+                    <option value="إعلامية التصرف">📊 الإجازة في إعلامية التصرف</option>
+                    <option value="التصرف في تكنولوجيات المعلومات والاتصال">📱 الإجازة في التصرف في تكنولوجيات المعلومات
+                        والاتصال</option>
+                    <option value="علوم وتكنولوجيات المعلومات والاتصالات">🌐 الإجازة في علوم وتكنولوجيات المعلومات
+                        والاتصالات</option>
+                    <option value="تكنولوجيات المعلومات والاتصالات">💻 الإجازة في تكنولوجيات المعلومات والاتصالات
+                    </option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="selectUniversity">🏛️ الجامعة / المؤسسة</label>
+                <select id="selectUniversity">
+                    <option value="all">🏫 الكل – جميع الجامعات والمؤسسات</option>
+                </select>
+            </div>
+            <button class="btn-reset" id="btnReset" title="إعادة ضبط الفلاتر">🔄 إعادة ضبط</button>
+        </div>
+
+        <div class="info-bar" id="infoBar">
+            <span class="count" id="resultCount">0 مؤسسة</span>
+            <div class="year-legend">
+                <span><span class="dot dot-2025"></span> سكور 2025</span>
+                <span><span class="dot dot-2024"></span> سكور 2024</span>
+                <span><span class="dot dot-2023"></span> سكور 2023</span>
+            </div>
+        </div>
+
+        <!-- الجدول الرئيسي -->
+        <div class="table-wrapper">
+            <div class="table-scroll">
+                <table id="mainTable">
+                    <thead id="tableHead"></thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+            <div class="no-results" id="noResults" style="display:none;">
+                <span class="icon">🔍</span>
+                <p>لا توجد نتائج مطابقة للفلتر المحدد</p>
+                <p style="font-size:0.8rem;">جرّب تغيير نوع الإجازة أو اختر "الكل"</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            المصدر: دليل التوجيه الجامعي 2025 &nbsp;|&nbsp; وزارة التعليم العالي والبحث العلمي – تونس
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            // ==================== DATA ====================
+            const allData = [
+                // --- الإجازة في علوم الإعلامية ---
+                {
+                    ejaza: "علوم الإعلامية", institution: "المعهد العالي لفنون الملتيميديا بمنوبة", code: "10523",
+                    university: "جامعة منوبة", specialties: "علوم وتحليل البيانات الضخمة",
+                    score2023: "185,3989",
+                    score2024: "185,9072",
+                    score2025: "173,28"
+                },
+                {
+                    ejaza: "علوم الإعلامية", institution: "المعهد العالي للإعلامية بتونس", code: "11523",
+                    university: "جامعة تونس المنار", specialties: "هندسة البرمجيات ونظم المعلومات, الإعلامية والوسائط المتعددة",
+                    score2023: "199,0361",
+                    score2024: "198,9933",
+                    score2025: "192,55"
+                },
+                {
+                    ejaza: "علوم الإعلامية", institution: "كلية العلوم بتونس", code: "12523", university: "جامعة تونس المنار",
+                    specialties: "هندسة البرمجيات ونظم المعلومات",
+                    score2023: "187,6352",
+                    score2024: "193,408",
+                    score2025: "193,6593"
+                },
+                {
+                    ejaza: "علوم الإعلامية", institution: "المعهد العالي لتكنولوجيا المعلومات والاتصال ببرج السدرية",
+                    code: "13523", university: "جامعة قرطاج", specialties: "هندسة البرمجيات ونظم المعلومات",
+                    score2023: "188,8011",
+                    score2024: "188,6731",
+                    score2025: "173,6503"
+                },
+                {
+                    ejaza: "علوم الإعلامية", institution: "كلية العلوم ببنزرت", code: "20523", university: "جامعة قرطاج",
+                    specialties: "هندسة البرمجيات ونظم المعلومات",
+                    score2023: "182,8483",
+                    score2024: "169,52",
+                    score2025: "153,765"
+                },
+                {
+                    ejaza: "علوم الإعلامية", institution: "المعهد العالي للعلوم التطبيقية والتكنولوجيا بماطر",
+                    code: "21523", university: "جامعة قرطاج", specialties: "هندسة البرمجيات ونظم المعلومات",
+                    score2023: "150,465",
+                    score2024: "157,735",
+                    score2025: "143,8134"
+                },
+                {
+                    ejaza: "علوم الإعلامية", institution: "المعهد العالي للإعلامية وتكنولوجيات الاتصال بسوسة",
+                    code: "30523", university: "جامعة سوسة", specialties: "الإعلامية والوسائط المتعددة",
+                    score2023: "154,4",
+                    score2024: "155,0484",
+                    score2025: "151,695"
+                },
+                {
+                    ejaza: "علوم الإعلامية", institution: "المعهد العالي للعلوم التطبيقية والتكنولوجيا بسوسة",
+                    code: "31523", university: "جامعة سوسة", specialties: "هندسة البرمجيات ونظم المعلومات",
+                    score2023: "180,285",
+                    score2024: "177,2776",
+                    score2025: "170,255"
+                },
+                {
+                    ejaza: "علوم الإعلامية", institution: "المدرسة العليا للعلوم والتكنولوجيا بحمام سوسة",
+                    code: "32523", university: "جامعة سوسة", specialties: "هندسة البرمجيات ونظم المعلومات",
+                    score2023: "160,465",
+                    score2024: "162,47",
+                    score2025: "155,31"
+                },
+                {
+                    ejaza: "علوم الإعلامية", institution: "كلية العلوم بالمنستير", code: "34523",
+                    university: "جامعة المنستير", specialties: "هندسة البرمجيات ونظم المعلومات",
+                    score2023: "150,73",
+                    score2024: "154,855",
+                    score2025: "148,99"
+                },
+                {
+                    ejaza: "علوم الإعلامية", institution: "المعهد العالي للإعلامية والرياضيات بالمنستير", code: "35523",
+                    university: "جامعة المنستير", specialties: "هندسة البرمجيات ونظم المعلومات",
+                    score2023: "172,468",
+                    score2024: "171,0449",
+                    score2025: "166,04"
+                },
+                {
+                    ejaza: "علوم الإعلامية", institution: "المعهد العالي للإعلامية بالمهدية", code: "36523",
+                    university: "جامعة المنستير", specialties: "هندسة البرمجيات ونظم المعلومات",
+                    score2023: "160,8959",
+                    score2024: "160,92",
+                    score2025: "155,3266"
+                },
+                {
+                    ejaza: "علوم الإعلامية", institution: "كلية العلوم بصفاقس", code: "40523", university: "جامعة صفاقس",
+                    specialties: "هندسة البرمجيات ونظم المعلومات",
+                    score2023: "135,195",
+                    score2024: "137,3",
+                    score2025: "138,0407"
+                },
+                {
+                    ejaza: "علوم الإعلامية", institution: "المعهد العالي للإعلامية والملتيميديا بصفاقس", code: "41523",
+                    university: "جامعة صفاقس", specialties: "علوم وتحليل البيانات الضخمة, الإعلامية والوسائط المتعددة",
+                    score2023: "128,095",
+                    score2024: "126,175",
+                    score2025: "120,745"
+                },
+                {
+                    ejaza: "علوم الإعلامية", institution: "كلية العلوم بقابس", code: "50523", university: "جامعة قابس",
+                    specialties: "هندسة البرمجيات ونظم المعلومات",
+                    score2023: "106,893",
+                    score2024: "113,505",
+                    score2025: "112,705"
+                },
+                {
+                    ejaza: "علوم الإعلامية", institution: "المعهد العالي للإعلامية والملتيميديا بقابس", code: "51523",
+                    university: "جامعة قابس", specialties: "الإعلامية والوسائط المتعددة",
+                    score2023: "120,65",
+                    score2024: "120,2",
+                    score2025: "112,705"
+                },
+                {
+                    ejaza: "علوم الإعلامية", institution: "المعهد العالي للإعلامية بمدنين", code: "54523",
+                    university: "جامعة قابس", specialties: "هندسة البرمجيات ونظم المعلومات",
+                    score2023: "91,74",
+                    score2024: "96,6901",
+                    score2025: "91,74"
+                },
+                {
+                    ejaza: "علوم الإعلامية", institution: "كلية العلوم بقفصة", code: "60523", university: "جامعة قفصة",
+                    specialties: "هندسة البرمجيات ونظم المعلومات",
+                    score2023: "82,1449",
+                    score2024: "95,527",
+                    score2025: "98,4367"
+                },
+                {
+                    ejaza: "علوم الإعلامية", institution: "المعهد العالي للإعلامية والتصرف بالقيروان", code: "70523",
+                    university: "جامعة القيروان", specialties: "هندسة البرمجيات ونظم المعلومات",
+                    score2023: "114,18",
+                    score2024: "118,415",
+                    score2025: "122,07"
+                },
+                {
+                    ejaza: "علوم الإعلامية", institution: "المعهد العالي للرياضيات التطبيقية والإعلامية بالقيروان",
+                    code: "71523", university: "جامعة القيروان", specialties: "الإعلامية والوسائط المتعددة",
+                    score2023: "104,975",
+                    score2024: "113,4582",
+                    score2025: "111,56"
+                },
+                {
+                    ejaza: "علوم الإعلامية", institution: "المعهد العالي للعلوم التطبيقية والتكنولوجيا بالقصرين",
+                    code: "73523", university: "جامعة القيروان", specialties: "هندسة البرمجيات ونظم المعلومات",
+                    score2023: "78,3518",
+                    score2024: "93,625",
+                    score2025: "97,24"
+                },
+                {
+                    ejaza: "علوم الإعلامية", institution: "كلية العلوم والتقنيات بسيدي بوزيد", code: "75523",
+                    university: "جامعة القيروان", specialties: "هندسة البرمجيات ونظم المعلومات",
+                    score2023: "85,6534",
+                    score2024: "96,935",
+                    score2025: "96,53"
+                },
+                {
+                    ejaza: "علوم الإعلامية", institution: "المعهد العالي للإعلامية بالكاف", code: "82523",
+                    university: "جامعة جندوبة", specialties: "هندسة البرمجيات ونظم المعلومات",
+                    score2023: "121,785",
+                    score2024: "126,68",
+                    score2025: "125,045"
+                },
+                {
+                    ejaza: "علوم الإعلامية", institution: "المعهد العالي للغات التطبيقية والإعلامية بباجة", code: "84523",
+                    university: "جامعة جندوبة", specialties: "هندسة البرمجيات ونظم المعلومات",
+                    score2023: "125,0349",
+                    score2024: "131,89",
+                    score2025: "129,05"
+                },
+
+                // --- إجازة في هندسة نظم الإعلامية ---
+                {
+                    ejaza: "هندسة نظم الإعلامية", institution: "كلية العلوم بتونس", code: "10524",
+                    university: "جامعة تونس المنار", specialties: "النظم المحمولة وأنترنت الأشياء",
+                    score2023: "165,2508",
+                    score2024: "181,686",
+                    score2025: "180,8354"
+                },
+                {
+                    ejaza: "هندسة نظم الإعلامية", institution: "المعهد العالي للإعلامية بتونس", code: "11524",
+                    university: "جامعة تونس المنار", specialties: "هندسة الشبكات والنظم",
+                    score2023: "188,0204",
+                    score2024: "188,0793",
+                    score2025: "181,2527"
+                },
+                {
+                    ejaza: "هندسة نظم الإعلامية", institution: "المعهد العالي لتكنولوجيا المعلومات والاتصال ببرج السدرية",
+                    code: "12524", university: "جامعة قرطاج", specialties: "النظم المحمولة وأنترنت الأشياء",
+                    score2023: "170,9379",
+                    score2024: "168,509",
+                    score2025: "157,4024"
+                },
+                {
+                    ejaza: "هندسة نظم الإعلامية", institution: "كلية العلوم ببنزرت", code: "20524", university: "جامعة قرطاج",
+                    specialties: "النظم المحمولة وأنترنت الأشياء",
+                    score2023: "168,675",
+                    score2024: "147,115",
+                    score2025: "145,685"
+                },
+                {
+                    ejaza: "هندسة نظم الإعلامية", institution: "المعهد العالي للعلوم التطبيقية والتكنولوجيا بماطر",
+                    code: "21524", university: "جامعة قرطاج", specialties: "النظم المحمولة وأنترنت الأشياء",
+                    score2023: "132,38",
+                    score2024: "138,2975",
+                    score2025: "130,69"
+                },
+                {
+                    ejaza: "هندسة نظم الإعلامية", institution: "المعهد العالي للإعلامية وتكنولوجيات الاتصال بسوسة",
+                    code: "30524", university: "جامعة سوسة", specialties: "النظم المحمولة وأنترنت الأشياء",
+                    score2023: "140,04",
+                    score2024: "143,135",
+                    score2025: "143,7117"
+                },
+                {
+                    ejaza: "هندسة نظم الإعلامية", institution: "المعهد العالي للعلوم التطبيقية والتكنولوجيا بسوسة",
+                    code: "31524", university: "جامعة سوسة", specialties: "النظم المحمولة وأنترنت الأشياء",
+                    score2023: "155,885",
+                    score2024: "149,5272",
+                    score2025: "146,7666"
+                },
+                {
+                    ejaza: "هندسة نظم الإعلامية", institution: "المعهد العالي للإعلامية بالمهدية", code: "36524",
+                    university: "جامعة المنستير", specialties: "النظم المحمولة وأنترنت الأشياء",
+                    score2023: "138,69",
+                    score2024: "140,215",
+                    score2025: "142,06"
+                },
+                {
+                    ejaza: "هندسة نظم الإعلامية", institution: "كلية العلوم بصفاقس", code: "40524", university: "جامعة صفاقس",
+                    specialties: "النظم المحمولة وأنترنت الأشياء",
+                    score2023: "123,81",
+                    score2024: "119,92",
+                    score2025: "131,47"
+                },
+                {
+                    ejaza: "هندسة نظم الإعلامية", institution: "كلية العلوم بقابس", code: "50524", university: "جامعة قابس",
+                    specialties: "هندسة الشبكات والنظم",
+                    score2023: "97,9747",
+                    score2024: "104,64",
+                    score2025: "104,4767"
+                },
+                {
+                    ejaza: "هندسة نظم الإعلامية", institution: "المعهد العالي للإعلامية والملتيميديا بقابس", code: "51524",
+                    university: "جامعة قابس", specialties: "النظم المحمولة وأنترنت الأشياء",
+                    score2023: "108,1291",
+                    score2024: "103,6884",
+                    score2025: "92,9064"
+                },
+                {
+                    ejaza: "هندسة نظم الإعلامية", institution: "المعهد العالي للعلوم التطبيقية والتكنولوجيا بقفصة",
+                    code: "60524", university: "جامعة قفصة", specialties: "النظم المحمولة وأنترنت الأشياء",
+                    score2023: "79,0236",
+                    score2024: "84,79",
+                    score2025: "95,53"
+                },
+                {
+                    ejaza: "هندسة نظم الإعلامية", institution: "المعهد العالي للإعلامية والتصرف بالقيروان", code: "70524",
+                    university: "جامعة القيروان", specialties: "النظم المحمولة وأنترنت الأشياء",
+                    score2023: "102,4653",
+                    score2024: "108,01",
+                    score2025: "110,505"
+                },
+                {
+                    ejaza: "هندسة نظم الإعلامية", institution: "المعهد العالي للعلوم التطبيقية والتكنولوجيا بالقيروان",
+                    code: "71524", university: "جامعة القيروان", specialties: "النظم المحمولة وأنترنت الأشياء",
+                    score2023: "77,8935",
+                    score2024: "98,9",
+                    score2025: "102,46"
+                },
+                {
+                    ejaza: "هندسة نظم الإعلامية", institution: "المعهد العالي للرياضيات التطبيقية والإعلامية بالقيروان",
+                    code: "72524", university: "جامعة القيروان", specialties: "النظم المحمولة وأنترنت الأشياء",
+                    score2023: "96,335",
+                    score2024: "106,195",
+                    score2025: "108,045"
+                },
+                {
+                    ejaza: "هندسة نظم الإعلامية", institution: "المعهد العالي للعلوم التطبيقية والتكنولوجيا بالقصرين",
+                    code: "73524", university: "جامعة القيروان", specialties: "النظم المحمولة وأنترنت الأشياء",
+                    score2023: "87,5332",
+                    score2024: "77,053",
+                    score2025: "89,2685"
+                },
+                {
+                    ejaza: "هندسة نظم الإعلامية", institution: "المعهد العالي للإعلامية بالكاف", code: "82524",
+                    university: "جامعة جندوبة", specialties: "هندسة الشبكات والنظم",
+                    score2023: "109,97",
+                    score2024: "148,695",
+                    score2025: "115,875"
+                },
+
+                // --- الإجازة في تكنولوجيات الإعلامية ---
+                {
+                    ejaza: "تكنولوجيات الإعلامية", institution: "المعهد العالي للدراسات التكنولوجية برادس", code: "10566",
+                    university: "الإدارة العامة للدراسات التكنولوجية",
+                    specialties: "الشبكات والخدمات الإعلامية, تطوير أنظمة المعلومات, الأنظمة المحمولة والجوالة",
+                    score2023: "170,0016",
+                    score2024: "170,7025",
+                    score2025: "160,6712"
+                },
+                {
+                    ejaza: "تكنولوجيات الإعلامية", institution: "المعهد العالي للدراسات التكنولوجية بالشرقية",
+                    code: "11566", university: "الإدارة العامة للدراسات التكنولوجية",
+                    specialties: "الشبكات والخدمات الإعلامية, تطوير أنظمة المعلومات, الأنظمة المحمولة والجوالة",
+                    score2023: "168,6053",
+                    score2024: "169,3329",
+                    score2025: "156,36"
+                },
+                {
+                    ejaza: "تكنولوجيات الإعلامية", institution: "المعهد العالي للدراسات التكنولوجية ببنزرت", code: "21566",
+                    university: "الإدارة العامة للدراسات التكنولوجية",
+                    specialties: "الشبكات والخدمات الإعلامية, تطوير أنظمة المعلومات, الأنظمة المحمولة والجوالة",
+                    score2023: "146,045",
+                    score2024: "148,695",
+                    score2025: "141,84"
+                },
+                {
+                    ejaza: "تكنولوجيات الإعلامية", institution: "المعهد العالي للدراسات التكنولوجية بنابل", code: "22566",
+                    university: "الإدارة العامة للدراسات التكنولوجية",
+                    specialties: "الشبكات والخدمات الإعلامية, الملتيميديا وتطوير الواب, تطوير أنظمة المعلومات, الأنظمة المحمولة والجوالة",
+                    score2023: "160,7675",
+                    score2024: "153,565",
+                    score2025: "131,5183"
+                },
+                {
+                    ejaza: "تكنولوجيات الإعلامية", institution: "المعهد العالي للدراسات التكنولوجية بقليبية", code: "23566",
+                    university: "الإدارة العامة للدراسات التكنولوجية",
+                    specialties: "الملتيميديا وتطوير الواب, تطوير أنظمة المعلومات",
+                    score2023: "139,9507",
+                    score2024: "137,4415",
+                    score2025: "137,5057"
+                },
+                {
+                    ejaza: "تكنولوجيات الإعلامية", institution: "المعهد العالي للدراسات التكنولوجية بزغوان", code: "24566",
+                    university: "الإدارة العامة للدراسات التكنولوجية",
+                    specialties: "الشبكات والخدمات الإعلامية, الملتيميديا وتطوير الواب, تطوير أنظمة المعلومات",
+                    score2023: "133,425",
+                    score2024: "133,385",
+                    score2025: "134,78"
+                },
+                {
+                    ejaza: "تكنولوجيات الإعلامية", institution: "المعهد العالي للدراسات التكنولوجية بسوسة", code: "30566",
+                    university: "الإدارة العامة للدراسات التكنولوجية",
+                    specialties: "الشبكات والخدمات الإعلامية, الملتيميديا وتطوير الواب, تطوير أنظمة المعلومات, الأنظمة المحمولة والجوالة",
+                    score2023: "143,26",
+                    score2024: "143,155",
+                    score2025: "140,865"
+                },
+                {
+                    ejaza: "تكنولوجيات الإعلامية", institution: "المعهد العالي للدراسات التكنولوجية بالمهدية", code: "36566",
+                    university: "الإدارة العامة للدراسات التكنولوجية",
+                    specialties: "الشبكات والخدمات الإعلامية, الملتيميديا وتطوير الواب, تطوير أنظمة المعلومات",
+                    score2023: "140,555",
+                    score2024: "140,555",
+                    score2025: "137,025"
+                },
+                {
+                    ejaza: "تكنولوجيات الإعلامية", institution: "المعهد العالي للدراسات التكنولوجية بصفاقس", code: "40566",
+                    university: "الإدارة العامة للدراسات التكنولوجية",
+                    specialties: "الشبكات والخدمات الإعلامية, تطوير أنظمة المعلومات, الأنظمة المحمولة والجوالة",
+                    score2023: "121,15",
+                    score2024: "124,01",
+                    score2025: "123,12"
+                },
+                {
+                    ejaza: "تكنولوجيات الإعلامية", institution: "المعهد العالي للدراسات التكنولوجية بجربة", code: "54566",
+                    university: "الإدارة العامة للدراسات التكنولوجية",
+                    specialties: "الملتيميديا وتطوير الواب, تطوير أنظمة المعلومات, الأنظمة المحمولة والجوالة",
+                    score2023: "114,2",
+                    score2024: "118,26",
+                    score2025: "119,4604"
+                },
+                {
+                    ejaza: "تكنولوجيات الإعلامية", institution: "المعهد العالي للدراسات التكنولوجية بمدنين", code: "55566",
+                    university: "الإدارة العامة للدراسات التكنولوجية",
+                    specialties: "الشبكات والخدمات الإعلامية, تطوير أنظمة المعلومات, الأنظمة المحمولة والجوالة",
+                    score2023: "81,5768",
+                    score2024: "100,1018",
+                    score2025: "105,365"
+                },
+                {
+                    ejaza: "تكنولوجيات الإعلامية", institution: "المعهد العالي للدراسات التكنولوجية بقبلي", code: "56566",
+                    university: "الإدارة العامة للدراسات التكنولوجية",
+                    specialties: "الشبكات والخدمات الإعلامية, الملتيميديا وتطوير الواب, تطوير أنظمة المعلومات",
+                    score2023: "89,5766",
+                    score2024: "73,395",
+                    score2025: "87,7783"
+                },
+                {
+                    ejaza: "تكنولوجيات الإعلامية", institution: "المعهد العالي للدراسات التكنولوجية بتطاوين", code: "57566",
+                    university: "الإدارة العامة للدراسات التكنولوجية", specialties: "تطوير أنظمة المعلومات",
+                    score2023: "78,0299",
+                    score2024: "79,6532",
+                    score2025: "85,4399"
+                },
+                {
+                    ejaza: "تكنولوجيات الإعلامية", institution: "المعهد العالي للدراسات التكنولوجية بقفصة", code: "60566",
+                    university: "الإدارة العامة للدراسات التكنولوجية",
+                    specialties: "الشبكات والخدمات الإعلامية, الملتيميديا وتطوير الواب, تطوير أنظمة المعلومات",
+                    score2023: "97,365",
+                    score2024: "97,365",
+                    score2025: "–"
+                },
+                {
+                    ejaza: "تكنولوجيات الإعلامية", institution: "المعهد العالي للدراسات التكنولوجية بتوزر", code: "63566",
+                    university: "الإدارة العامة للدراسات التكنولوجية",
+                    specialties: "الشبكات والخدمات الإعلامية, الملتيميديا وتطوير الواب, تطوير أنظمة المعلومات",
+                    score2023: "82,4332",
+                    score2024: "91,405",
+                    score2025: "92,6048"
+                },
+                {
+                    ejaza: "تكنولوجيات الإعلامية", institution: "المعهد العالي للدراسات التكنولوجية بالقيروان",
+                    code: "70566", university: "الإدارة العامة للدراسات التكنولوجية",
+                    specialties: "الشبكات والخدمات الإعلامية, الملتيميديا وتطوير الواب, تطوير أنظمة المعلومات, الأنظمة المحمولة والجوالة",
+                    score2023: "111,435",
+                    score2024: "113,415",
+                    score2025: "117,37"
+                },
+                {
+                    ejaza: "تكنولوجيات الإعلامية", institution: "المعهد العالي للدراسات التكنولوجية بالقصرين",
+                    code: "73566", university: "الإدارة العامة للدراسات التكنولوجية",
+                    specialties: "الشبكات والخدمات الإعلامية, تطوير أنظمة المعلومات, الأنظمة المحمولة والجوالة",
+                    score2023: "88,2215",
+                    score2024: "95,44",
+                    score2025: "102,53"
+                },
+                {
+                    ejaza: "تكنولوجيات الإعلامية", institution: "المعهد العالي للدراسات التكنولوجية بسيدي بوزيد",
+                    code: "75566", university: "الإدارة العامة للدراسات التكنولوجية",
+                    specialties: "الشبكات والخدمات الإعلامية, الملتيميديا وتطوير الواب, تطوير أنظمة المعلومات",
+                    score2023: "79,9332",
+                    score2024: "100,163",
+                    score2025: "107,8151"
+                },
+                {
+                    ejaza: "تكنولوجيات الإعلامية", institution: "المعهد العالي للدراسات التكنولوجية بجندوبة", code: "80566",
+                    university: "الإدارة العامة للدراسات التكنولوجية",
+                    specialties: "الشبكات والخدمات الإعلامية, تطوير أنظمة المعلومات, الأنظمة المحمولة والجوالة",
+                    score2023: "113,345",
+                    score2024: "115,54",
+                    score2025: "120,625"
+                },
+                {
+                    ejaza: "تكنولوجيات الإعلامية", institution: "المعهد العالي للدراسات التكنولوجية بالكاف", code: "82566",
+                    university: "الإدارة العامة للدراسات التكنولوجية",
+                    specialties: "الشبكات والخدمات الإعلامية, تطوير أنظمة المعلومات, الأنظمة المحمولة والجوالة",
+                    score2023: "119,52",
+                    score2024: "119,52",
+                    score2025: "130,86"
+                },
+                {
+                    ejaza: "تكنولوجيات الإعلامية", institution: "المعهد العالي للدراسات التكنولوجية بباجة", code: "84566",
+                    university: "الإدارة العامة للدراسات التكنولوجية",
+                    specialties: "الشبكات والخدمات الإعلامية, الملتيميديا وتطوير الواب, تطوير أنظمة المعلومات, الأنظمة المحمولة والجوالة",
+                    score2023: "121,6",
+                    score2024: "124,885",
+                    score2025: "126,35"
+                },
+                {
+                    ejaza: "تكنولوجيات الإعلامية", institution: "المعهد العالي للدراسات التكنولوجية بسليانة", code: "86566",
+                    university: "الإدارة العامة للدراسات التكنولوجية",
+                    specialties: "الشبكات والخدمات الإعلامية, تطوير أنظمة المعلومات, الأنظمة المحمولة والجوالة",
+                    score2023: "109,37",
+                    score2024: "115,04",
+                    score2025: "118,69"
+                },
+
+                // ==================== الإجازة في إعلامية التصرف ====================
+                {
+                    ejaza: "إعلامية التصرف",
+                    institution: "المعهد العالي للتصرف بتونس",
+                    university: "جامعة تونس",
+                    code: "10311",
+                    specialties: "ذكاء الأعمال - الخدمات الإلكترونية في الأعمال - نظم معلومات في الأعمال",
+                    score2023: "174,71",
+                    score2024: "170,1728",
+                    score2025: "156,9316"
+                },
+                {
+                    ejaza: "إعلامية التصرف",
+                    institution: "المدرسة العليا للعلوم الإقتصادية والتجارية بتونس",
+                    university: "جامعة تونس",
+                    code: "11311",
+                    specialties: "الخدمات الإلكترونية في الأعمال",
+                    score2023: "157,3649",
+                    score2024: "158,007",
+                    score2025: "146,9538"
+                },
+                {
+                    ejaza: "إعلامية التصرف",
+                    institution: "المدرسة العليا للإقتصاد الرقمي بمنوبة",
+                    university: "جامعة منوبة",
+                    code: "12311",
+                    specialties: "ذكاء الأعمال - الخدمات الإلكترونية في الأعمال - نظم معلومات في الأعمال",
+                    score2023: "162,8005",
+                    score2024: "163,3034",
+                    score2025: "149,0189"
+                },
+                {
+                    ejaza: "إعلامية التصرف",
+                    institution: "كلية العلوم الإقتصادية والتصرف بتونس",
+                    university: "جامعة تونس المنار",
+                    code: "13311",
+                    specialties: "ذكاء الأعمال",
+                    score2023: "153,1919",
+                    score2024: "153,635",
+                    score2025: "146,4884"
+                },
+                {
+                    ejaza: "إعلامية التصرف",
+                    institution: "معهد الدراسات العليا التجارية بقرطاج",
+                    university: "جامعة قرطاج",
+                    code: "14311",
+                    specialties: "ذكاء الأعمال",
+                    score2023: "184,8051",
+                    score2024: "184,275",
+                    score2025: "175,9562"
+                },
+                {
+                    ejaza: "إعلامية التصرف",
+                    institution: "المعهد العالي للتصرف ببنزرت",
+                    university: "جامعة قرطاج",
+                    code: "20311",
+                    specialties: "ذكاء الأعمال",
+                    score2023: "140,295",
+                    score2024: "138,075",
+                    score2025: "131,115"
+                },
+                {
+                    ejaza: "إعلامية التصرف",
+                    institution: "كلية العلوم الإقتصادية والتصرف بنابل",
+                    university: "جامعة قرطاج",
+                    code: "22311",
+                    specialties: "ذكاء الأعمال - الخدمات الإلكترونية في الأعمال - نظم معلومات في الأعمال",
+                    score2023: "125,945",
+                    score2024: "123,850",
+                    score2025: "128,245"
+                },
+                {
+                    ejaza: "إعلامية التصرف",
+                    institution: "المعهد العالي للتصرف بسوسة",
+                    university: "جامعة سوسة",
+                    code: "30311",
+                    specialties: "ذكاء الأعمال",
+                    score2023: "131,915",
+                    score2024: "128,111",
+                    score2025: "128,175"
+                },
+                {
+                    ejaza: "إعلامية التصرف",
+                    institution: "كلية العلوم الإقتصادية والتصرف بالمهدية",
+                    university: "جامعة المنستير",
+                    code: "36311",
+                    specialties: "ذكاء الأعمال - الخدمات الإلكترونية في الأعمال",
+                    score2023: "124,58",
+                    score2024: "123,955",
+                    score2025: "125,315"
+                },
+                {
+                    ejaza: "إعلامية التصرف",
+                    institution: "المعهد العالي للإعلامية بالمهدية",
+                    university: "جامعة المنستير",
+                    code: "37311",
+                    specialties: "ذكاء الأعمال - الخدمات الإلكترونية في الأعمال",
+                    score2023: "131,075",
+                    score2024: "129,630",
+                    score2025: "130,09"
+                },
+                {
+                    ejaza: "إعلامية التصرف",
+                    institution: "كلية العلوم الإقتصادية والتصرف بصفاقس",
+                    university: "جامعة صفاقس",
+                    code: "40311",
+                    specialties: "نظم معلومات في الأعمال",
+                    score2023: "103,415",
+                    score2024: "109,529",
+                    score2025: "109,015"
+                },
+                {
+                    ejaza: "إعلامية التصرف",
+                    institution: "المدرسة العليا للتجارة بصفاقس",
+                    university: "جامعة صفاقس",
+                    code: "41311",
+                    specialties: "الخدمات الإلكترونية في الأعمال",
+                    score2023: "101,975",
+                    score2024: "107,412",
+                    score2025: "112,495"
+                },
+                {
+                    ejaza: "إعلامية التصرف",
+                    institution: "المعهد العالي لإدارة الأعمال بصفاقس",
+                    university: "جامعة صفاقس",
+                    code: "42311",
+                    specialties: "ذكاء الأعمال - الخدمات الإلكترونية في الأعمال",
+                    score2023: "102,23",
+                    score2024: "106,070",
+                    score2025: "108,76"
+                },
+                {
+                    ejaza: "إعلامية التصرف",
+                    institution: "المعهد العالي للتصرف الصناعي بصفاقس",
+                    university: "جامعة صفاقس",
+                    code: "44311",
+                    specialties: "ذكاء الأعمال",
+                    score2023: "105,535",
+                    score2024: "108,227",
+                    score2025: "111,695"
+                },
+                {
+                    ejaza: "إعلامية التصرف",
+                    institution: "المعهد العالي للتصرف بقابس",
+                    university: "جامعة قابس",
+                    code: "50311",
+                    specialties: "نظم معلومات في الأعمال - الخدمات الإلكترونية في الأعمال",
+                    score2023: "82,5999",
+                    score2024: "98,179",
+                    score2025: "102,37"
+                },
+                {
+                    ejaza: "إعلامية التصرف",
+                    institution: "المعهد العالي لإدارة المؤسسات بقفصة",
+                    university: "جامعة قفصة",
+                    code: "60311",
+                    specialties: "نظم معلومات في الأعمال",
+                    score2023: "81,4385",
+                    score2024: "80,567",
+                    score2025: "94,2485"
+                },
+                {
+                    ejaza: "إعلامية التصرف",
+                    institution: "المعهد العالي للإعلامية والتصرف بالقيروان",
+                    university: "جامعة القيروان",
+                    code: "70311",
+                    specialties: "ذكاء الأعمال",
+                    score2023: "101,29",
+                    score2024: "105,015",
+                    score2025: "105,595"
+                },
+                {
+                    ejaza: "إعلامية التصرف",
+                    institution: "كلية العلوم القانونية والاقتصادية والتصرف بجندوبة",
+                    university: "جامعة جندوبة",
+                    code: "80311",
+                    specialties: "ذكاء الأعمال - الخدمات الإلكترونية في الأعمال - نظم معلومات في الأعمال",
+                    score2023: "101,2851",
+                    score2024: "106,182",
+                    score2025: "106,575"
+                },
+
+                // ==================== الإجازة في التصرف في تكنولوجيات المعلومات والاتصال ====================
+                {
+                    ejaza: "التصرف في تكنولوجيات المعلومات والاتصال",
+                    institution: "المعهد العالي للدراسات التكنولوجية في المواصلات بتونس",
+                    university: "الإدارة العامة للدراسات التكنولوجية",
+                    code: "10360",
+                    specialties: "التصرف في تكنولوجيات المعلومات والاتصال",
+                    score2023: "154,565",
+                    score2024: "152,43",
+                    score2025: "149,49"
+                },
+
+                // ==================== الإجازة في علوم وتكنولوجيات المعلومات والاتصالات ====================
+                {
+                    ejaza: "علوم وتكنولوجيات المعلومات والاتصالات",
+                    institution: "المعهد العالي للدراسات التكنولوجية في المواصلات بتونس",
+                    university: "الإدارة العامة للدراسات التكنولوجية",
+                    code: "10572",
+                    specialties: "الشبكات وأنظمة الإتصالات - سلامة الشبكات",
+                    score2023: "170,6864",
+                    score2024: "171,2731",
+                    score2025: "171,6636"
+                },
+                {
+                    ejaza: "علوم وتكنولوجيات المعلومات والاتصالات",
+                    institution: "المعهد العالي للدراسات التكنولوجية بقابس",
+                    university: "الإدارة العامة للدراسات التكنولوجية",
+                    code: "50572",
+                    specialties: "الشبكات وأنظمة الإتصالات - سلامة الشبكات",
+                    score2023: "97,8239",
+                    score2024: "103,289",
+                    score2025: "114,7914"
+                },
+
+                // ==================== الإجازة في تكنولوجيات المعلومات والاتصالات ====================
+                {
+                    ejaza: "تكنولوجيات المعلومات والاتصالات",
+                    institution: "كلية العلوم بتونس",
+                    university: "جامعة تونس المنار",
+                    code: "10573",
+                    specialties: "معالجة الإشارة والملتيميديا",
+                    score2023: "149,2833",
+                    score2024: "148,6854",
+                    score2025: "142,6738"
+                },
+                {
+                    ejaza: "تكنولوجيات المعلومات والاتصالات",
+                    institution: "المعهد العالي لتكنولوجيا المعلومات والإتصال ببرج السدرية",
+                    university: "جامعة قرطاج",
+                    code: "11573",
+                    specialties: "الإتصالات",
+                    score2023: "147,6814",
+                    score2024: "145,5682",
+                    score2025: "137,7625"
+                },
+                {
+                    ejaza: "تكنولوجيات المعلومات والاتصالات",
+                    institution: "كلية العلوم ببنزرت",
+                    university: "جامعة قرطاج",
+                    code: "20573",
+                    specialties: "الإتصالات",
+                    score2023: "127,0567",
+                    score2024: "128,1058",
+                    score2025: "123,6"
+                },
+                {
+                    ejaza: "تكنولوجيات المعلومات والاتصالات",
+                    institution: "المعهد العالي للعلوم التطبيقية والتكنولوجيا بماطر",
+                    university: "جامعة قرطاج",
+                    code: "21573",
+                    specialties: "الإتصالات",
+                    score2023: "119,0517",
+                    score2024: "120,1133",
+                    score2025: "117,3833"
+                },
+                {
+                    ejaza: "تكنولوجيات المعلومات والاتصالات",
+                    institution: "المعهد العالي للإعلامية وتكنولوجيات الاتصال بسوسة",
+                    university: "جامعة سوسة",
+                    code: "30573",
+                    specialties: "الإتصالات",
+                    score2023: "123,7972",
+                    score2024: "121,2033",
+                    score2025: "126,4067"
+                },
+                {
+                    ejaza: "تكنولوجيات المعلومات والاتصالات",
+                    institution: "المعهد العالي للإعلامية والرياضيات بالمنستير",
+                    university: "جامعة المنستير",
+                    code: "35573",
+                    specialties: "الشبكات و أنترنت الأشياء",
+                    score2023: "128,6833",
+                    score2024: "127,4733",
+                    score2025: "128,1117"
+                },
+                {
+                    ejaza: "تكنولوجيات المعلومات والاتصالات",
+                    institution: "المعهد العالي للعلوم التطبيقية والتكنولوجيا بالمهدية",
+                    university: "جامعة المنستير",
+                    code: "36573",
+                    specialties: "منظومات معالجة وتحليل المعلومة",
+                    score2023: "120,3317",
+                    score2024: "121,9767",
+                    score2025: "122,4717"
+                },
+                {
+                    ejaza: "تكنولوجيات المعلومات والاتصالات",
+                    institution: "المدرسة الوطنية للإلكترونيك والإتصالات بصفاقس",
+                    university: "جامعة صفاقس",
+                    code: "40573",
+                    specialties: "الإتصالات - الشبكات وأنترنت الأشياء",
+                    score2023: "114,3437",
+                    score2024: "116,7584",
+                    score2025: "120,1317"
+                },
+                {
+                    ejaza: "تكنولوجيات المعلومات والاتصالات",
+                    institution: "المعهد العالي للإعلامية والملتيميديا بقابس",
+                    university: "جامعة قابس",
+                    code: "50573",
+                    specialties: "معالجة الإشارة والملتيميديا",
+                    score2023: "91,2404",
+                    score2024: "120,0683",
+                    score2025: "97,6892"
+                },
+                {
+                    ejaza: "تكنولوجيات المعلومات والاتصالات",
+                    institution: "المعهد العالي للإعلامية بمدنين",
+                    university: "جامعة قابس",
+                    code: "54573",
+                    specialties: "الإتصالات",
+                    score2023: "81,3526",
+                    score2024: "74,2317",
+                    score2025: "78,9087"
+                },
+                {
+                    ejaza: "تكنولوجيات المعلومات والاتصالات",
+                    institution: "المعهد العالي للعلوم التطبيقية والتكنولوجيا بقفصة",
+                    university: "جامعة قفصة",
+                    code: "60573",
+                    specialties: "الإتصالات",
+                    score2023: "87,7683",
+                    score2024: "79,6368",
+                    score2025: "77,9449"
+                },
+                {
+                    ejaza: "تكنولوجيات المعلومات والاتصالات",
+                    institution: "المعهد العالي للعلوم التطبيقية والتكنولوجيا بالقصرين",
+                    university: "جامعة القيروان",
+                    code: "73573",
+                    specialties: "الإتصالات",
+                    score2023: "88,2424",
+                    score2024: "83,3135",
+                    score2025: "78,8778"
+                },
+                {
+                    ejaza: "تكنولوجيات المعلومات والاتصالات",
+                    institution: "كلية العلوم والتقنيات بسيدي بوزيد",
+                    university: "جامعة القيروان",
+                    code: "75573",
+                    specialties: "الإتصالات",
+                    score2023: "91,9978",
+                    score2024: "80,1455",
+                    score2025: "76,0356"
+                }
+            ];
+
+            // Fill the formula2025 field
+            allData.forEach(item => {
+                if (item.ejaza === "التصرف في تكنولوجيات المعلومات والاتصال") {
+                    item.formula2025 = "FG+Algo";
+                } else if (item.ejaza === "علوم وتكنولوجيات المعلومات والاتصالات") {
+                    item.formula2025 = "FG+(M+SP+Algo)/3";
+                } else if (item.ejaza === "تكنولوجيات المعلومات والاتصالات") {
+                    item.formula2025 = "FG+(M+SP+Algo)/3";
+                } else if (item.ejaza === "علوم الإعلامية" ||
+                    item.ejaza === "هندسة نظم الإعلامية" ||
+                    item.ejaza === "إعلامية التصرف" ||
+                    item.ejaza === "تكنولوجيات الإعلامية") {
+                    item.formula2025 = "FG+(M+Algo)/2";
+                } else {
+                    item.formula2025 = "";
+                }
+            });
+
+            let sortColumn = 'score2025';
+            let sortAsc = false;
+
+            const selectEjaza = document.getElementById('selectEjaza');
+            const selectUniversity = document.getElementById('selectUniversity');
+            const btnReset = document.getElementById('btnReset');
+            const btnFG = document.getElementById('btnFG');
+            const tableBody = document.getElementById('tableBody');
+            const tableHead = document.getElementById('tableHead');
+            const resultCount = document.getElementById('resultCount');
+            const noResults = document.getElementById('noResults');
+            const mainTable = document.getElementById('mainTable');
+
+            function parseScore(str) {
+                if (!str || str === '–' || str === '') return NaN;
+                const normalized = str.replace(/,/g, '.');
+                const num = parseFloat(normalized);
+                return isNaN(num) ? NaN : num;
+            }
+
+            function getFilteredData() {
+                const ejazaFilter = selectEjaza.value;
+                const univFilter = selectUniversity.value;
+                return allData.filter(item => {
+                    if (ejazaFilter !== 'all' && item.ejaza !== ejazaFilter) return false;
+                    if (univFilter !== 'all' && item.university !== univFilter) return false;
+                    return true;
+                });
+            }
+
+            function sortData(data) {
+                if (!sortColumn) return data;
+                const col = sortColumn;
+                const asc = sortAsc;
+                const isScore = col.startsWith('score');
+                return [...data].sort((a, b) => {
+                    let valA, valB;
+                    if (isScore) {
+                        valA = parseScore(a[col]);
+                        valB = parseScore(b[col]);
+                        if (isNaN(valA) && isNaN(valB)) return 0;
+                        if (isNaN(valA)) return 1;
+                        if (isNaN(valB)) return -1;
+                    } else {
+                        valA = a[col] || '';
+                        valB = b[col] || '';
+                        valA = valA.toString().toLowerCase();
+                        valB = valB.toString().toLowerCase();
+                    }
+                    if (valA < valB) return asc ? -1 : 1;
+                    if (valA > valB) return asc ? 1 : -1;
+                    return 0;
+                });
+            }
+
+            function getSortIcon(colKey) {
+                if (sortColumn !== colKey) {
+                    return '<span class="sort-icon" style="opacity:0.4;">↕</span>';
+                }
+                return sortAsc ? '<span class="sort-icon">▲</span>' : '<span class="sort-icon">▼</span>';
+            }
+
+            function buildTableHead() {
+                const columns = [
+                    { key: 'institution', label: 'المؤسسة' },
+                    { key: 'code', label: 'الرمز' },
+                    { key: 'university', label: 'الجامعة' },
+                    { key: 'ejaza', label: 'نوع الإجازة' },
+                    { key: 'specialties', label: 'التخصصات' },
+                    { key: 'formula2025', label: 'صيغة الاحتساب' },
+                    { key: 'score2025', label: 'سكور 2025' },
+                    { key: 'score2024', label: 'سكور 2024' },
+                    { key: 'score2023', label: 'سكور 2023' }
+                ];
+                let html = '<tr>';
+                columns.forEach(col => {
+                    const sortedClass = (sortColumn === col.key) ? ' sorted' : '';
+                    html +=
+                        `<th class="${sortedClass}" onclick="window.handleSort('${col.key}')">${col.label} ${getSortIcon(col.key)}</th>`;
+                });
+                html += '</tr>';
+                return html;
+            }
+
+            function renderTable() {
+                const filtered = getFilteredData();
+                const sorted = sortData(filtered);
+                tableHead.innerHTML = buildTableHead();
+                tableBody.innerHTML = '';
+                resultCount.textContent = sorted.length + ' مؤسسة';
+
+                if (sorted.length === 0) {
+                    noResults.style.display = 'block';
+                    mainTable.style.display = 'none';
+                } else {
+                    noResults.style.display = 'none';
+                    mainTable.style.display = '';
+                    sorted.forEach((item, idx) => {
+                        const tr = document.createElement('tr');
+                        const specialtiesHtml = item.specialties.replace(/،\s*|,\s*/g, '<br>');
+                        const formulaHtml = item.formula2025 && item.formula2025.trim() !== '' ?
+                            `<span class="cell-formula">${item.formula2025}</span>` :
+                            `<span class="cell-formula-empty">–</span>`;
+                        tr.innerHTML = `
+                            <td class="cell-institution">${item.institution}</td>
+                            <td><span class="cell-code">${item.code}</span></td>
+                            <td class="cell-univ">${item.university}</td>
+                            <td style="font-weight:600;color:#6ba3e0;">${item.ejaza}</td>
+                            <td class="cell-specialty">${specialtiesHtml}</td>
+                            <td>${formulaHtml}</td>
+                            <td><span class="score score-2025">${item.score2025}</span></td>
+                            <td><span class="score score-2024">${item.score2024}</span></td>
+                            <td><span class="score score-2023">${item.score2023}</span></td>
+                        `;
+                        if (idx < 15) tr.classList.add('highlight-row');
+                        tableBody.appendChild(tr);
+                    });
+                }
+            }
+
+            window.handleSort = function (columnKey) {
+                if (sortColumn === columnKey) {
+                    sortAsc = !sortAsc;
+                } else {
+                    sortColumn = columnKey;
+                    sortAsc = true;
+                }
+                renderTable();
+            };
+
+            function getUniqueUniversities(data) {
+                const univs = new Set();
+                data.forEach(item => { if (item.university) univs.add(item.university); });
+                return Array.from(univs).sort();
+            }
+
+            function populateUniversityDropdown(data) {
+                const currentValue = selectUniversity.value;
+                const universities = getUniqueUniversities(data);
+                selectUniversity.innerHTML = '<option value="all">🏫 الكل – جميع الجامعات والمؤسسات</option>';
+                universities.forEach(univ => {
+                    const option = document.createElement('option');
+                    option.value = univ;
+                    option.textContent = univ;
+                    selectUniversity.appendChild(option);
+                });
+                if (currentValue && universities.includes(currentValue)) {
+                    selectUniversity.value = currentValue;
+                } else {
+                    selectUniversity.value = 'all';
+                }
+            }
+
+            function updateUniversityDropdown() {
+                const ejazaFilter = selectEjaza.value;
+                let sourceData = (ejazaFilter === 'all') ? allData : allData.filter(item => item.ejaza ===
+                    ejazaFilter);
+                populateUniversityDropdown(sourceData);
+            }
+
+            function applyFilters() {
+                updateUniversityDropdown();
+                renderTable();
+            }
+
+            function resetFilters() {
+                selectEjaza.value = 'all';
+                populateUniversityDropdown(allData);
+                selectUniversity.value = 'all';
+                renderTable();
+            }
+
+            function openFGCalculator() {
+                const width = 520;
+                const height = 1280;
+                const left = (window.innerWidth - width) / 2 + window.screenX;
+                const top = (window.innerHeight - height) / 2 + window.screenY;
+                const features =
+                    `width=${width},height=${height},left=${left},top=${top},resizable=yes,scrollbars=yes,status=no,toolbar=no,menubar=no,location=no`;
+                window.open('calculatrice.html', 'CalculatriceFG');
+            }
+
+            selectEjaza.addEventListener('change', applyFilters);
+            selectUniversity.addEventListener('change', renderTable);
+            btnReset.addEventListener('click', resetFilters);
+            btnFG.addEventListener('click', openFGCalculator);
+
+            function init() {
+                populateUniversityDropdown(allData);
+                renderTable();
+            }
+            init();
+        })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التوجيه الجامعي في مجال الإعلامية - إجازة، ماستر، دكتوراه</title>
+    <style>
+        :root {
+            --primary: #2d5f8a;
+            --primary-dark: #1a3c5e;
+            --accent: #e8943a;
+            --accent-hover: #f0a84e;
+            --gold: #c9a84c;
+            --bg-dark: #0f0f12;
+            --bg-card: #1a1a1f;
+            --bg-nav: rgba(15, 15, 18, 0.92);
+            --bg-hero: #0b0d17;
+            --text-primary: #e8e8ec;
+            --text-secondary: #b0b0ba;
+            --text-muted: #7d7d8a;
+            --border: #2c2c35;
+            --border-light: #3d3d48;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+            --shadow-md: 0 6px 24px rgba(0, 0, 0, 0.5);
+            --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.7);
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 22px;
+            --radius-xl: 28px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Tajawal', 'Cairo', 'Arial', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        /* ========== NAVIGATION ========== */
+        .navbar {
+            background: var(--bg-nav);
+            border-bottom: 1px solid var(--border);
+            padding: 0 24px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .navbar-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+            gap: 20px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .logo-icon {
+            width: 46px;
+            height: 46px;
+            background: linear-gradient(135deg, var(--primary), #4179a3);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: #fff;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo-text {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #e8e8ec;
+            letter-spacing: -0.3px;
+            white-space: nowrap;
+        }
+
+        .logo-text span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #c0c0cc;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 10px 18px;
+            border-radius: 30px;
+            transition: var(--transition);
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-links a.active {
+            background: rgba(232, 148, 58, 0.15);
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .btn-nav-cta {
+            background: var(--accent) !important;
+            color: #fff !important;
+            font-weight: 700 !important;
+            padding: 10px 22px !important;
+            border-radius: 30px !important;
+            box-shadow: 0 4px 14px rgba(232, 148, 58, 0.35);
+            transition: var(--transition);
+        }
+
+        .btn-nav-cta:hover {
+            background: var(--accent-hover) !important;
+            box-shadow: 0 6px 20px rgba(232, 148, 58, 0.5);
+            transform: translateY(-2px);
+            color: #fff !important;
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            background: linear-gradient(150deg, #0b0d17 0%, #131a2c 40%, #0f1a2e 100%);
+            color: #fff;
+            padding: 60px 24px 70px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -120px;
+            right: -120px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            left: -60px;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(232, 148, 58, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .hero-content {
+            flex: 1 1 500px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            letter-spacing: 0.3px;
+            backdrop-filter: blur(4px);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 18px;
+            letter-spacing: -0.5px;
+            color: #fff;
+        }
+
+        .hero h1 .highlight {
+            color: var(--accent);
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero h1 .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: rgba(232, 148, 58, 0.25);
+            border-radius: 4px;
+            z-index: -1;
+        }
+
+        .hero-desc {
+            font-size: 1.15rem;
+            color: #b0bec5;
+            margin-bottom: 30px;
+            max-width: 520px;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            white-space: nowrap;
+            letter-spacing: 0.2px;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 8px 28px rgba(232, 148, 58, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: #f0a34e;
+            box-shadow: 0 12px 34px rgba(232, 148, 58, 0.55);
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #fff;
+            transform: translateY(-3px);
+        }
+
+        .btn-icon {
+            font-size: 1.2rem;
+        }
+
+        .hero-visual {
+            flex: 1 1 320px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-card-stack {
+            position: relative;
+            width: 280px;
+            height: 340px;
+        }
+
+        .hero-card {
+            position: absolute;
+            width: 220px;
+            height: 280px;
+            background: #1e1e24;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #e0e0e0;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: var(--transition);
+            border: 1px solid #2c2c35;
+        }
+
+        .hero-card.card-1 {
+            top: 0;
+            right: 0;
+            z-index: 3;
+            background: #22222c;
+        }
+
+        .hero-card.card-2 {
+            top: 30px;
+            right: 40px;
+            z-index: 2;
+            background: #1c1c24;
+            opacity: 0.85;
+        }
+
+        .hero-card.card-3 {
+            top: 60px;
+            right: 80px;
+            z-index: 1;
+            background: #18181f;
+            opacity: 0.7;
+        }
+
+        .hero-card .card-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .hero-card .card-label {
+            font-size: 0.85rem;
+            color: #aaa;
+            font-weight: 500;
+        }
+
+        .hero-card .card-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        /* ========== SECTIONS ========== */
+        .section {
+            padding: 60px 24px;
+            background-color: var(--bg-dark);
+        }
+
+        .section-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .section-header .underline {
+            display: inline-block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 4px;
+            margin-top: 6px;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            max-width: 600px;
+            margin: 14px auto 0;
+        }
+
+        /* ========== LMD CARDS ========== */
+        .lmd-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+        }
+
+        .lmd-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 32px 26px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .lmd-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-6px);
+            border-color: #4a4a58;
+        }
+
+        .lmd-card .lmd-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: #fff;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+
+        .lmd-card.master-card .lmd-badge {
+            background: #2e6b3e;
+        }
+
+        .lmd-card.doctorat-card .lmd-badge {
+            background: #b34a5a;
+        }
+
+        .lmd-card .icon-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            background: #252530;
+            color: #fff;
+        }
+
+        .lmd-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .lmd-card .duration {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .lmd-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* ========== SPECIALITIES ========== */
+        .specialties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .specialty-tag {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 16px 18px;
+            text-align: center;
+            font-weight: 600;
+            color: #e0e0e0;
+            transition: var(--transition);
+            cursor: default;
+            font-size: 0.95rem;
+        }
+
+        .specialty-tag:hover {
+            background: #252530;
+            border-color: var(--accent);
+            box-shadow: 0 4px 14px rgba(232, 148, 58, 0.15);
+            transform: translateY(-3px);
+            color: #fff;
+        }
+
+        .specialty-tag .spec-icon {
+            font-size: 1.6rem;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        /* ========== CTA SECTION ========== */
+        .cta-section {
+            background: linear-gradient(135deg, #1a1a24 0%, #13131c 100%);
+            border-top: 2px solid var(--accent);
+            border-bottom: 2px solid var(--accent);
+            padding: 50px 24px;
+            text-align: center;
+        }
+
+        .cta-inner {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-section h2 {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .cta-section p {
+            color: #c0c0cc;
+            margin-bottom: 24px;
+            font-size: 1.05rem;
+        }
+
+        .btn-bac-info {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #e8943a 0%, #f0a84e 100%);
+            color: #fff;
+            font-size: 1.2rem;
+            font-weight: 800;
+            padding: 18px 40px;
+            border-radius: 60px;
+            text-decoration: none;
+            box-shadow: 0 10px 32px rgba(232, 148, 58, 0.45);
+            transition: var(--transition);
+            letter-spacing: 0.5px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-bac-info:hover {
+            background: linear-gradient(135deg, #d17a2a 0%, #e8943a 100%);
+            box-shadow: 0 16px 42px rgba(232, 148, 58, 0.6);
+            transform: translateY(-4px) scale(1.03);
+        }
+
+        .btn-bac-info .bac-icon {
+            font-size: 1.5rem;
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: #0a0a10;
+            color: #a0a0aa;
+            padding: 30px 24px;
+            text-align: center;
+            font-size: 0.9rem;
+            border-top: 1px solid #222;
+        }
+
+        .footer-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .footer a {
+            color: #d0d0d8;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .footer a:hover {
+            color: var(--accent);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-desc {
+                max-width: 100%;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                display: none;
+            }
+
+            .navbar-inner {
+                flex-wrap: wrap;
+                height: auto;
+                padding: 12px 0;
+                gap: 10px;
+            }
+
+            .nav-links {
+                justify-content: center;
+                width: 100%;
+            }
+
+            .nav-links a {
+                font-size: 0.85rem;
+                padding: 8px 14px;
+            }
+
+            .btn-nav-cta {
+                padding: 8px 16px !important;
+                font-size: 0.85rem !important;
+            }
+
+            .lmd-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .specialties-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .hero-desc {
+                font-size: 1rem;
+            }
+
+            .btn {
+                padding: 12px 20px;
+                font-size: 0.9rem;
+            }
+
+            .btn-bac-info {
+                font-size: 1rem;
+                padding: 14px 28px;
+            }
+
+            .specialties-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-card-stack {
+                display: none;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @keyframes gentle-pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 10px 32px rgba(232, 148, 58, 0.45);
+            }
+
+            50% {
+                box-shadow: 0 16px 44px rgba(232, 148, 58, 0.7);
+            }
+        }
+
+        .btn-bac-info {
+            animation: gentle-pulse 2.5s infinite;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="#" class="logo-section" aria-label="الشعار">
+                <div class="logo-icon">💻</div>
+                <div class="logo-text">توجيه<span> إعلامية</span></div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#lmd" class="active">نظام ل.م.د</a></li>
+                <li><a href="#specialties">التخصصات</a></li>
+                <li><a href="#careers">الآفاق</a></li>
+                <li><a href="#bac-info" class="btn-nav-cta">🎓 بكالوريا معلوماتية</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO ==================== -->
+    <header class="hero">
+        <div class="hero-inner">
+            <div class="hero-content">
+                <span class="hero-badge">📘 نظام الإجازة – ماستر – دكتوراه</span>
+                <h1>
+                    بوابتك نحو <span class="highlight">التوجيه الجامعي</span><br>في مجال <span
+                        class="highlight">الإعلامية</span>
+                </h1>
+                <p class="hero-desc">
+                    اكتشف مسارك الأكاديمي في علوم الإعلامية وفق نظام ل.م.د. من الإجازة الأساسية
+                    مروراً بالماستر المتخصص وصولاً إلى الدكتوراه البحثية. نرشدك خطوة بخطوة
+                    لبناء مستقبل مهني واعد في عصر الرقمنة.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#bac-info" class="btn btn-primary">
+                        <span class="btn-icon">🎓</span> بكالوريا معلوماتية
+                    </a>
+                    <a href="#lmd" class="btn btn-outline">
+                        <span class="btn-icon">📚</span> استكشف المسارات
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card-stack">
+                    <div class="hero-card card-1">
+                        <span class="card-icon">🎓</span>
+                        <span class="card-label">إجازة</span>
+                        <span class="card-title">Licence</span>
+                        <small>3 سنوات</small>
+                    </div>
+                    <div class="hero-card card-2">
+                        <span class="card-icon">📖</span>
+                        <span class="card-label">ماستر</span>
+                        <span class="card-title">Master</span>
+                        <small>سنتان</small>
+                    </div>
+                    <div class="hero-card card-3">
+                        <span class="card-icon">🔬</span>
+                        <span class="card-label">دكتوراه</span>
+                        <span class="card-title">Doctorat</span>
+                        <small>3 سنوات</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== LMD SECTION ==================== -->
+    <section class="section" id="lmd">
+        <div class="section-inner">
+            <div class="section-header">
+                <h2>نظام ل.م.د في الإعلامية</h2>
+                <div class="underline"></div>
+                <p>تعرف على المراحل الثلاث للنظام الجامعي: الإجازة (ليسانس)، الماستر، والدكتوراه في تخصصات الإعلامية.
+                </p>
+            </div>
+            <div class="lmd-grid">
+                <!-- Licence -->
+                <div class="lmd-card">
+                    <span class="lmd-badge">المرحلة الأولى</span>
+                    <div class="icon-circle">🎓</div>
+                    <h3>الإجازة – Licence</h3>
+                    <p class="duration">⏳ المدة: 3 سنوات (6 فصول)</p>
+                    <p>
+                        تمنح الإجازة الأساسية في الإعلامية تكويناً قاعدياً متيناً في البرمجة،
+                        الخوارزميات، قواعد البيانات، الشبكات، ونظم التشغيل. تفتح الأبواب
+                        لسوق العمل أو لمتابعة الماستر.
+                    </p>
+                </div>
+                <!-- Master -->
+                <div class="lmd-card master-card">
+                    <span class="lmd-badge">المرحلة الثانية</span>
+                    <div class="icon-circle">📖</div>
+                    <h3>الماستر – Master</h3>
+                    <p class="duration">⏳ المدة: سنتان (4 فصول)</p>
+                    <p>
+                        تعمق في تخصصات دقيقة: الذكاء الاصطناعي، أمن المعلومات، هندسة البرمجيات،
+                        علوم البيانات، والوسائط المتعددة. يتوج بإعداد مذكرة بحثية أو مشروع تطبيقي.
+                    </p>
+                </div>
+                <!-- Doctorat -->
+                <div class="lmd-card doctorat-card">
+                    <span class="lmd-badge">المرحلة الثالثة</span>
+                    <div class="icon-circle">🔬</div>
+                    <h3>الدكتوراه – Doctorat</h3>
+                    <p class="duration">⏳ المدة: 3 سنوات</p>
+                    <p>
+                        قمة البحث العلمي في الإعلامية. إعداد أطروحة مبتكرة تحت إشراف أساتذة
+                        باحثين في مختبرات متطورة. تؤهل للتدريس الجامعي والبحث في مراكز
+                        الابتكار التكنولوجي.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SPECIALTIES (UPDATED) ==================== -->
+    <section class="section" id="specialties" style="background: #0d0d14;">
+        <div class="section-inner">
+            <div class="section-header">
+                <h2>تخصصات الإعلامية المتاحة</h2>
+                <div class="underline"></div>
+                <p>مجموعة من التخصصات التي تغطي مختلف مجالات تكنولوجيا المعلومات والاتصال.</p>
+            </div>
+            <div class="specialties-grid">
+                <div class="specialty-tag">
+                    <span class="spec-icon">⚙️</span> هندسة البرمجيات ونظم المعلومات
+                </div>
+                <div class="specialty-tag">
+                    <span class="spec-icon">🎨</span> الإعلامية والوسائط المتعددة
+                </div>
+                <div class="specialty-tag">
+                    <span class="spec-icon">🌐</span> هندسة الشبكات والنظم
+                </div>
+                <div class="specialty-tag">
+                    <span class="spec-icon">📱</span> النظم المحمولة وأنترنت الأشياء
+                </div>
+                <div class="specialty-tag">
+                    <span class="spec-icon">📊</span> ذكاء الأعمال
+                </div>
+                <div class="specialty-tag">
+                    <span class="spec-icon">🔍</span> علوم وتحليل البيانات الضخمة
+                </div>
+                <div class="specialty-tag">
+                    <span class="spec-icon">🔐</span> الشبكات وأنظمة الإتصالات - سلامة الشبكات
+                </div>
+                <div class="specialty-tag">
+                    <span class="spec-icon">📡</span> الشبكات والخدمات الإعلامية
+                </div>
+                <div class="specialty-tag">
+                    <span class="spec-icon">💼</span> التصرف في تكنولوجيات المعلومات والاتصال
+                </div>
+                <div class="specialty-tag">
+                    <span class="spec-icon">🛒</span> الخدمات الإلكترونية في الأعمال
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CAREERS ==================== -->
+    <section class="section" id="careers">
+        <div class="section-inner">
+            <div class="section-header">
+                <h2>الآفاق المهنية بعد التخرج</h2>
+                <div class="underline"></div>
+                <p>مجالات واسعة تنتظر خريجي الإعلامية في سوق العمل الوطني والدولي.</p>
+            </div>
+            <div class="specialties-grid">
+                <div class="specialty-tag">
+                    <span class="spec-icon">💼</span> مهندس برمجيات
+                </div>
+                <div class="specialty-tag">
+                    <span class="spec-icon">📈</span> محلل بيانات
+                </div>
+                <div class="specialty-tag">
+                    <span class="spec-icon">🛡️</span> خبير أمن سيبراني
+                </div>
+                <div class="specialty-tag">
+                    <span class="spec-icon">🏢</span> مدير مشاريع رقمية
+                </div>
+                <div class="specialty-tag">
+                    <span class="spec-icon">🌍</span> مطور ويب شامل
+                </div>
+                <div class="specialty-tag">
+                    <span class="spec-icon">📡</span> مهندس شبكات
+                </div>
+                <div class="specialty-tag">
+                    <span class="spec-icon">🎓</span> باحث أكاديمي
+                </div>
+                <div class="specialty-tag">
+                    <span class="spec-icon">🚀</span> رائد أعمال تقني
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== BAC INFO CTA ==================== -->
+    <section class="cta-section" id="bac-info">
+        <div class="cta-inner">
+            <h2>🎯 أنت حامل بكالوريا شعبة معلوماتية؟</h2>
+            <p>
+                اضغط على الزر أدناه للانتقال إلى صفحة خاصة بحاملي <strong>بكالوريا علوم الإعلامية</strong>.
+                ستجد معلومات مفصلة حول شروط الالتحاق، التوجيهات، والمسارات المتاحة لك في الجامعة.
+            </p>
+            <a href="orr.html" class="btn-bac-info">
+                <span class="bac-icon">🎓</span> Bac Info – بكالوريا معلوماتية
+                <span style="font-size:1.3rem;">↗</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <span>© 2026 <strong>توجيه إعلامية</strong> – جميع الحقوق محفوظة</span>
+            <span>
+                <a href="#">اتصل بنا</a> &nbsp;|&nbsp;
+                <a href="#">سياسة الخصوصية</a> &nbsp;|&nbsp;
+                <a href="#lmd">نظام ل.م.د</a>
+            </span>
+        </div>
+    </footer>
+
+    <!-- ==================== SCRIPT ==================== -->
+    <script>
+        const sections = document.querySelectorAll('section[id], header[id]');
+        const navLinksAll = document.querySelectorAll('.nav-links a:not(.btn-nav-cta)');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinksAll.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+            if (!current && navLinksAll.length > 0) {
+                navLinksAll[0].classList.add('active');
+            }
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        console.log('🌙 موقع التوجيه الجامعي – الوضع الليلي مُفعل');
+        console.log('🎓 زر "Bac Info" يؤدي إلى: orr.html');
+    </script>
+</body>
+
+</html>
